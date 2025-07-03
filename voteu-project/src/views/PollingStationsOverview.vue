@@ -7,7 +7,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 const pollingStations = ref<PollingStation[]>([])
 const pageNumber = ref(0)
-const pageSize = 17
+const pageSize = 50
 const totalPages = ref()
 const zipcode = ref('')
 const errorMessage = ref('')
@@ -230,6 +230,7 @@ tbody tr:nth-child(even) {
 .error-message{
   bottom: 0;
   background-color: #f3c9c9;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
   height: 40px;
   width:100%;
   padding:10px;

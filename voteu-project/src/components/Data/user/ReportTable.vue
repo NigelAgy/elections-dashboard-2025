@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { getAllReports, deleteReport } from '@/services/ReportsService.ts'
+import { getAllReports } from '@/services/ReportsService.ts'
 import type { Report } from '@/interface/Report'
 import { blockUser, unblockUser } from '@/services/UserService.ts'
 
 const reports = ref<Report[]>([])
 const isLoading = ref(true)
 const error = ref<string | null>(null)
-const isDeleting = ref<number | null>(null)
+
 
 const fetchReports = async () => {
   try {
@@ -21,20 +21,20 @@ const fetchReports = async () => {
   }
 }
 
-const handleDelete = async (id: number) => {
-  if (!confirm('Are you sure you want to delete this report?')) return
-  isDeleting.value = id
-  try {
-    await deleteReport(id)
-    reports.value = reports.value.filter(r => r.id !== id)
-    alert('Report deleted.')
-  } catch (err) {
-    console.error('Failed to fetch deleted reports:', err);
-    alert('Failed to delete report.')
-  } finally {
-    isDeleting.value = null
-  }
-}
+// const handleDelete = async (id: number) => {
+//   if (!confirm('Are you sure you want to delete this report?')) return
+//   isDeleting.value = id
+//   try {
+//     await deleteReport(id)
+//     reports.value = reports.value.filter(r => r.id !== id)
+//     alert('Report deleted.')
+//   } catch (err) {
+//     console.error('Failed to fetch deleted reports:', err);
+//     alert('Failed to delete report.')
+//   } finally {
+//     isDeleting.value = null
+//   }
+// }
 
 const handleBlock = async (userId: number) => {
   if (!confirm('Are you sure you want to block this user?')) return;
@@ -99,13 +99,7 @@ onMounted(() => fetchReports())
 
         <td>{{ new Date(report.createdAt || '').toLocaleString() }}</td>
         <td>
-          <button
-            class="delete-button"
-            :disabled="isDeleting === report.id"
-            @click="handleDelete(report.id)"
-          >
-            {{ isDeleting === report.id ? 'Deleting...' : 'Delete' }}
-          </button>
+
 
           <button
             class="block-button"
